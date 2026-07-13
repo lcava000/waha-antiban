@@ -1,0 +1,30 @@
+{
+  "name": "waha-antiban",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Anti-ban reverse-proxy middleware for WAHA (WhatsApp HTTP API). Wraps baileys-antiban's behavioural controls (rate limiting, warmup, contact graph, human entropy) in front of any WAHA engine (NOWEB/GOWS/WEBJS).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "baileys-antiban": "^4.10.0",
+    "dotenv": "^16.4.5",
+    "fastify": "^5.2.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

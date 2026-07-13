@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" viewBox="0 0 820 380" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+  <rect width="820" height="380" rx="10" fill="#0d1117"/>
+
+  <!-- title -->
+  <text x="24" y="32" font-size="16" fill="#c9d1d9" font-weight="700">What waha-antiban does to every send</text>
+  <text x="24" y="50" font-size="12" fill="#8b949e">preset: moderate · a burst of sends flows through the full beforeSend() pipeline — not just a jitter wait</text>
+
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#3fb950"/></marker>
+    <marker id="af" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#58a6ff"/></marker>
+  </defs>
+
+  <!-- webhook feed (learns contacts + delivery) -->
+  <text x="24" y="86" font-size="11" fill="#58a6ff" font-weight="700">webhook feed (learns):</text>
+  <g>
+    <rect x="150" y="76" width="86" height="18" rx="9" fill="#0d1117" stroke="#1f6feb"><animate attributeName="opacity" dur="2.6s" repeatCount="indefinite" values="0.4;1;0.4"/></rect>
+    <text x="193" y="89" font-size="10" fill="#58a6ff" text-anchor="middle">message in</text>
+  </g>
+  <g>
+    <rect x="244" y="76" width="70" height="18" rx="9" fill="#0d1117" stroke="#1f6feb"><animate attributeName="opacity" dur="2.6s" begin="1.3s" repeatCount="indefinite" values="0.4;1;0.4"/></rect>
+    <text x="279" y="89" font-size="10" fill="#58a6ff" text-anchor="middle">ack ✓✓</text>
+  </g>
+  <path d="M250 96 V150" stroke="#1f6feb" stroke-dasharray="3 3" marker-end="url(#af)" opacity="0.7"/>
+  <path d="M470 96 V150" stroke="#1f6feb" stroke-dasharray="3 3" marker-end="url(#af)" opacity="0.7"/>
+
+  <!-- pipeline lane -->
+  <rect x="140" y="158" width="540" height="52" rx="14" fill="#161b22" stroke="#30363d"/>
+  <text x="150" y="152" font-size="10" fill="#8b949e">in ▸</text>
+
+  <!-- station ticks + labels -->
+  <g stroke="#30363d"><line x1="220" y1="158" x2="220" y2="210"/><line x1="330" y1="158" x2="330" y2="210"/><line x1="440" y1="158" x2="440" y2="210"/><line x1="550" y1="158" x2="550" y2="210"/></g>
+  <g font-size="10" fill="#8b949e" text-anchor="middle">
+    <text x="180" y="230">warmup</text><text x="180" y="242">cap (20/d)</text>
+    <text x="275" y="230">contact</text><text x="275" y="242">graph ×</text>
+    <text x="385" y="230">rate +</text><text x="385" y="242">jitter</text>
+    <text x="495" y="230">health</text><text x="495" y="242">/ risk</text>
+    <text x="605" y="230">delivery</text><text x="605" y="242">adaptive</text>
+  </g>
+
+  <!-- sent / result badges -->
+  <text x="712" y="152" font-size="11" fill="#3fb950" font-weight="700">decision</text>
+  <g font-size="10.5" font-weight="700">
+    <text x="700" y="168" fill="#3fb950" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.40;0.42;0.95;1" values="0;0;1;1;0"/>#1 stranger  +3.4s ✓</text>
+    <text x="700" y="186" fill="#3fb950" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.52;0.54;0.95;1" values="0;0;1;1;0"/>#2 known     +1.7s ✓</text>
+    <text x="700" y="204" fill="#3fb950" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.68;0.70;0.95;1" values="0;0;1;1;0"/>#3 known     +2.4s ✓</text>
+    <text x="700" y="222" fill="#f85149" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.74;0.76;0.98;1" values="0;0;1;1;0"/>#4 delivery↓ 60s hold</text>
+  </g>
+
+  <!-- tokens flowing through the lane (y=184) -->
+  <!-- #1 stranger -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.04;0.06;0.94;1" values="0;0;1;1;0"/>
+    <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0;0.06;0.40;0.94;1" values="0 0;0 0;520 0;520 0;520 0"/>
+    <circle cx="165" cy="184" r="10" fill="#d29922"><animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0;0.40;0.42;1" values="#d29922;#d29922;#238636;#238636"/></circle>
+    <text x="165" y="188" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="700">1</text>
+  </g>
+  <!-- #2 known -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.18;0.20;0.94;1" values="0;0;1;1;0"/>
+    <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0;0.20;0.52;0.94;1" values="0 0;0 0;520 0;520 0;520 0"/>
+    <circle cx="165" cy="184" r="10" fill="#d29922"><animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0;0.52;0.54;1" values="#d29922;#d29922;#238636;#238636"/></circle>
+    <text x="165" y="188" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="700">2</text>
+  </g>
+  <!-- #3 known -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.34;0.36;0.94;1" values="0;0;1;1;0"/>
+    <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0;0.36;0.68;0.94;1" values="0 0;0 0;520 0;520 0;520 0"/>
+    <circle cx="165" cy="184" r="10" fill="#d29922"><animate attributeName="fill" dur="10s" repeatCount="indefinite" keyTimes="0;0.68;0.70;1" values="#d29922;#d29922;#238636;#238636"/></circle>
+    <text x="165" y="188" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="700">3</text>
+  </g>
+  <!-- #4 held at delivery station -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.50;0.52;0.97;1" values="0;0;1;1;0"/>
+    <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0;0.52;0.74;1" values="0 0;0 0;385 0;385 0"/>
+    <circle cx="165" cy="184" r="10" fill="#da3633"><animate attributeName="opacity" dur="1.1s" begin="7.4s" repeatCount="indefinite" values="0.5;1;0.5"/></circle>
+    <text x="165" y="188" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="700">4</text>
+  </g>
+
+  <!-- background: human entropy (independent of sends) -->
+  <rect x="24" y="266" width="772" height="42" rx="8" fill="#0d1117" stroke="#21262d"/>
+  <text x="36" y="283" font-size="11" fill="#a371f7" font-weight="700">background · human-entropy (no user action, runs on its own timer):</text>
+  <g font-size="10" fill="#8b949e">
+    <g><circle cx="470" cy="292" r="4" fill="#a371f7"><animate attributeName="opacity" dur="2s" repeatCount="indefinite" values="0.3;1;0.3"/></circle><text x="480" y="296">⌨ typing…</text></g>
+    <g><circle cx="560" cy="292" r="4" fill="#a371f7"><animate attributeName="opacity" dur="2s" begin="0.7s" repeatCount="indefinite" values="0.3;1;0.3"/></circle><text x="570" y="296">✓✓ delayed read</text></g>
+    <g><circle cx="690" cy="292" r="4" fill="#a371f7"><animate attributeName="opacity" dur="2s" begin="1.4s" repeatCount="indefinite" values="0.3;1;0.3"/></circle><text x="700" y="296">● presence</text></g>
+  </g>
+
+  <!-- footer: proxy facts -->
+  <text x="24" y="332" font-size="11" fill="#8b949e">transparent proxy: <tspan fill="#c9d1d9">REST + WebSocket</tspan> · <tspan fill="#c9d1d9">X-Api-Key</tspan> passed through to WAHA · per-session state persisted</text>
+  <text x="24" y="352" font-size="11" fill="#8b949e">also enforced: reply-ratio · new-number warmup ramp · over-cap sends → <tspan fill="#f85149">429 blocked</tspan> · auto-pause on high ban-risk</text>
+
+  <!-- legend -->
+  <g font-size="10" fill="#8b949e">
+    <circle cx="600" cy="86" r="5" fill="#d29922"/><text x="610" y="90">waiting</text>
+    <circle cx="668" cy="86" r="5" fill="#238636"/><text x="678" y="90">sent</text>
+    <circle cx="726" cy="86" r="5" fill="#da3633"/><text x="736" y="90">held</text>
+  </g>
+</svg>
